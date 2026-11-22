@@ -116,7 +116,7 @@ def pump(m, root, params=Params(), seed=0, trace=False):
         if (new == xt).all():
             new = flip_on_stall(xt, xi, params.flips)
             n_flip += 1
-            event, note = "stall", f" Die Rundung ändert sich nicht (Stillstand): die {params.flips} Einträge mit dem größten Abstand werden umgekehrt."
+            event, note = "stall", f" Die Rundung ändert sich nicht (Stillstand, Stalling): die {params.flips} Einträge mit dem größten Abstand werden umgekehrt (Flips)."
         elif tuple(new) in hist[-3:]:
             new = perturb_on_cycle(xi, new, rng)
             n_cycle += 1

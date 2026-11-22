@@ -86,7 +86,7 @@ with st.container(key="kopf"):
 st.markdown(
     """
 Wie kommt man zu einer zulässigen ganzzahligen Lösung, **ohne einen Suchbaum aufzuspannen**? Man löst die LP-Relaxation und **rundet** sie, man **taucht** (eine Variable festsetzen, das LP neu lösen)
-oder lässt den **Feasibility Pump** zwischen LP-Lösung und Rundung pendeln. **Ob Runden zulässig ist, steht in den Sperren der Zeilen**: Bei nichtnegativen Koeffizienten erlaubt eine ≤-Zeile nur Abrunden und eine ≥-Zeile nur Aufrunden (allgemein entscheidet das Vorzeichen des Koeffizienten),
+oder lässt den **Feasibility Pump** zwischen LP-Lösung und Rundung pendeln. **Ob Runden zulässig ist, steht in den Sperren (Variable Locks) der Zeilen**: Bei nichtnegativen Koeffizienten erlaubt eine ≤-Zeile nur Abrunden und eine ≥-Zeile nur Aufrunden (allgemein entscheidet das Vorzeichen des Koeffizienten),
 eine Gleichung oder eine gegenläufige Zeile erlaubt keins von beiden. Die **Landkarte** zeigt für zwölf Strukturen, welches Verfahren wann gelingt und was es an gelösten LPs kostet.
 Nachfolger von [branch-cut-demo](https://github.com/sebastian-hanisch/branch-cut-demo): dort gibt es nur den Fall einer einzigen ≤-Zeile, in dem Runden trivial zulässig ist; hier fehlt der Baum, und die Struktur der Zeilen entscheidet.
 
@@ -109,9 +109,9 @@ with st.expander("So funktioniert die Suche nach einer Lösung ohne Baum", expan
     st.markdown(
         """
 1. **LP-Relaxation lösen:** Die Ganzzahligkeit wird fallen gelassen; das LP liefert einen Punkt $x^*$, bei dem manche ganzzahligen Variablen gebrochen sind.
-2. **Runden:** *nach Sperren* (nur in eine Richtung, in der keine Zeile verletzt werden kann), *mit Schwelle θ* (ab dem Nachkommaanteil θ aufrunden, sonst abrunden; bei θ = 0,5 ist das die nächste ganze Zahl) oder *mit Propagation* (eine Variable nach der anderen runden und nach jedem Schritt die Schranken der übrigen aus den Zeilen verschärfen).
-3. **Tauchen:** eine gebrochene Variable festsetzen, das LP neu lösen, wiederholen; wird das LP unzulässig, gibt es einen Rückschritt (die andere Richtung). Mit Propagation schon vor dem LP.
-4. **Feasibility Pump:** abwechselnd die LP-Lösung runden und ein LP lösen, das den Abstand zur Rundung minimiert; bei Stillstand oder Zyklus gibt es Störungen und Neustarts.
+2. **Runden:** *nach Sperren* (Simple Rounding; nur in eine Richtung, in der keine Zeile verletzt werden kann), *mit Schwelle θ* (ab dem Nachkommaanteil θ aufrunden, sonst abrunden; bei θ = 0,5 ist das die nächste ganze Zahl) oder *mit Propagation* (eine Variable nach der anderen runden und nach jedem Schritt die Schranken der übrigen aus den Zeilen verschärfen).
+3. **Tauchen:** eine gebrochene Variable festsetzen, das LP neu lösen, wiederholen; wird das LP unzulässig, gibt es einen Rückschritt (Backtracking: die andere Richtung). Mit Propagation schon vor dem LP.
+4. **Feasibility Pump:** abwechselnd die LP-Lösung runden und ein LP lösen, das den Abstand zur Rundung minimiert; bei Stillstand (Stalling) oder Zyklus gibt es Störungen und Neustarts.
 5. **Kaskade:** erst Runden mit Propagation (kein weiteres LP), nur bei Scheitern Tauchen, nur dann der Pump.
 
 **Zähleinheit überall: gelöste LPs** (die Wurzel mitgezählt). Simplex-Iterationen werden nie mit LPs vermischt; ein Knoten des Vergleichsbaums ist ein gelöstes LP.
