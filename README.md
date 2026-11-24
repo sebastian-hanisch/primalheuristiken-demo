@@ -5,7 +5,7 @@
 Teil der Reihe **Exakte Suche erklärt: Rucksack und Cutting Stock** der Website „Sebastian Hanisch – Operations Research und Machine Learning“, Nachfolger von
 [branch-cut-demo](../branch-cut-demo) (gleicher Zweck, andere Bauweise: eine zulässige ganzzahlige Lösung ohne den Suchbaum). Die Schwäche des Vorgängers, die dieses Stück sichtbar macht:
 `branch-cut-demo` und `branch-bound-demo` rechnen am Rucksack mit **einer** ≤-Zeile, wo Runden trivial zulässig ist; sobald Gleichungen oder gegenläufige Zeilen dazukommen, ist das nicht mehr so, und die Demo
-sagt nichts darüber, wann ein LP-Wert gerundet werden darf. Hier sind es zwölf Familien in vier Strukturklassen, alle Heuristiken selbst gebaut (Runden, Tauchen, Feasibility Pump, Kaskade),
+sagt nichts darüber, wann ein LP-Wert gerundet werden darf. Hier sind es zwölf Familien in vier Strukturklassen, alle Heuristiken ohne Fremdpaket gebaut (Runden, Tauchen, Feasibility Pump, Kaskade),
 die LP-Relaxationen löst HiGHS über `scipy.optimize.linprog`, das Referenzoptimum `scipy.optimize.milp`.
 
 ## Kernfrage
